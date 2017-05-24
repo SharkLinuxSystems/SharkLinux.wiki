@@ -1,0 +1,21 @@
+ **What's the deal with the expansion and all the stuff that builds from source? If it's so highly recommended why not just include it with the install?**
+
+For a number of reasons. Programs built from scripts are always pulled directly from the source. This ensures that any updates made by the creators are always present and that the most recent version is built. The build scripts also take care of any local configurations required to ensure the software being installed plays nicely with the rest of the system. Finally, its a matter of choice, convenience and maintain a reasonable size base. Not all programs are going to be used by everyone. While you may love using WINE, the next guy may not have use for it. Some of these programs can eat up decent amount of disk space so it's best left to the end user if they want it. This works the same for the expansion- the base install already makes for an ISO that ranges from 1.4 - 1.7 gigabytes in size. To start packing all of these tools and software into the main base it wouldnt take long for an ISO so bloated in size it would discourage people from giving the OS a try.
+
+**Software X is available in the Ubuntu repo's. Why host it in the SharkLinux repo?**
+
+Ubuntu has a great selection of software, however some programs are not updated to newer versions despite being compatible with a xenial filesystem. For this reason some packages are made available through our repo to ensure new versions are pushed to the OS as they become available. 
+
+**Software X released a new version this week, why is it not available on the system yet?**
+
+Not ALL programs are kept on the rolling release plan. Either there was deemed little benefit to going to versions not available by default in the Ubuntu repo or newer versions are simply not compatible with xenial or other software in the OS. If the package in question IS one that we keep current then;
+
+Most likely that the package is still being tested to ensure no major bugs arise from the upgrade. New versions arent just blindly added to the public repo but are tested first privatly and then in Edge to make sure all is well. A new version is usually pushed to the standard system in 2-3 days after release. The other cause may be that there was, in fact, issues that were found in the new version and the update is on haitus until a bux fix is available. A recent example would be Vagrant. The 1.9.0 release was found to have a bug present which affected compatability with plugins that are present in SharkLinux. For that reason the upgrade was held back and we stuck with the 1.8.9 package while we watched for a solution. Inevitably, the 1.9.1 release addressed these issues and 1.8.9 was then upgraded directly to 1.9.1. Lastly, It IS possible we may just have missed the new version and would benfit from a gentle reminder. Don't hesitate to touch base. 
+
+**Why isn't Software X used instead of Software Y?**
+
+This one is tough. Choices had to be made and inevitably the programs included were the one's chosen. Its not something easily answered with a catch-all response as the reasons vary based on the program. Reasons range from ease-of-use, user ratings, level of support and development. Another reason possible is the hard requirement that every program included by default or available in the shark-repo MUST, again for effect **MUST** function in a (KVM) cloud environment. Program X could be the best of it's kind by a long shot, if it doesnt work in the cloud it will not be included. Period.
+
+**How do you know if "X" works in the cloud?**
+
+That's easy. SharkLinux is developed and tested exclusivly in the cloud. In fact in the beginning more bugs were found on bare-metal installs as they pertained to things that would be non-factors in a cloud setup and thus were embarrasingly overlooked. The first time SharkLinux was tested on bare-metal, that is outside of a virtual machine or cloud instance but on a physical PC it was noted there was zero wifi support present. Hard to believe this was missed but wifi had never been a factorin the cloud or in VMs where the network is fed into the environment from the host.
